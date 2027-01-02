@@ -71,34 +71,10 @@ dialog{border:0;padding:0;background:var(--paper);color:var(--ink);width:min(104
 .experience-ledger>div>span{font-size:17px;color:#e1e2d8}
 .experience-ledger strong{font:400 clamp(49px,6vw,77px)/1 var(--serif);color:var(--acid);letter-spacing:-.065em}
 .experience-ledger strong small{font-size:.61em}
-.experience-practices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:48px;align-items:start}
-.practice{background:#30372b;border:1px solid #606b50;padding:8px;box-shadow:0 8px 22px #1117;transition:transform .2s,background .2s}
-.practice:hover{transform:translateY(-4px);background:#394230}
-.practice summary{display:block;cursor:pointer;list-style:none}
-.practice summary::-webkit-details-marker{display:none}
-.practice summary:focus-visible{outline:2px solid var(--acid);outline-offset:4px}
-.practice-art{min-height:120px;display:flex;justify-content:center;align-items:center;gap:10px;background:#e4e4cc;color:#34412b;padding:16px}
-.automation-art{background:#d6dcbe;gap:5px}
-.automation-art span{font-size:10px;font-weight:700;background:#f4f3e7;border:1px solid #89966e;padding:6px 7px}
-.automation-art i{width:12px;height:1px;background:#687350;flex-shrink:1}
-.performance-art{background:#d8d8c6;flex-direction:column;gap:3px}
-.practice-plot{width:min(100%,160px);height:74px;display:flex;align-items:end;gap:6px;border-bottom:1px solid #737f57;background:repeating-linear-gradient(to top,transparent 0 17px,#89966e40 17px 18px)}
-.practice-plot i{height:var(--bar);width:100%;background:#687350}
-.practice-plot i:nth-child(even){background:#a7b483}
-.practice-plot-label{font-size:10px;font-weight:700;letter-spacing:.07em}
-.quality-art{background:#c7d0bb;flex-direction:column;align-items:stretch;gap:4px}
-.quality-art div{font-size:11px;display:flex;gap:10px;align-items:center;padding:4px 10px;background:#e8ecdf}
-.quality-art b{font-size:11px;color:#4a633b}
-.practice-name{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:13px 8px 8px;font-weight:700;font-size:14px;color:#e5e8d8}
-.practice-name>span{font-size:23px;line-height:1;font-weight:400;color:var(--acid);transition:transform .2s}
-.practice[open] .practice-name>span{transform:rotate(45deg)}
-.practice p{font-size:14px;color:#c6ceba;line-height:1.6;margin:0;padding:3px 8px 12px}
 @media(max-width:800px){
  .experience-grid{grid-template-columns:1.15fr .85fr;gap:28px;margin-bottom:37px}
  .experience-heading h2{font-size:clamp(49px,9vw,82px)}
  .experience-results{gap:28px;grid-template-columns:1fr 1.2fr}
- .practice-art{padding:10px}
- .automation-art span{font-size:9px;padding:5px 3px}
 }
 @media(max-width:600px){
  .experience-heading h2{font-size:clamp(41px,10vw,61px)}
@@ -107,9 +83,6 @@ dialog{border:0;padding:0;background:var(--paper);color:var(--ink);width:min(104
  .experience-results{grid-template-columns:1fr;gap:17px}
  .experience-ledger>div{min-height:72px}
  .experience-ledger>div>span{font-size:15px}
- .experience-practices{grid-template-columns:1fr;gap:12px;margin-top:30px}
- .practice-art{min-height:108px}
- .automation-art span{font-size:12px;padding:7px}
 }
 
 /* Quantitative finance case study */
@@ -467,3 +440,47 @@ dialog{border:0;padding:0;background:var(--paper);color:var(--ink);width:min(104
  .showcase-preview:nth-child(n){display:block;margin-top:0}
  .showcase-preview .project-visual{height:160px}
 }
+
+/* Icon-first actions: consistent shapes and generous interactive targets. */
+.icon-action{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:48px;height:48px;min-width:44px;min-height:44px;padding:0!important;border-radius:50%!important;line-height:1;box-sizing:border-box;position:relative;vertical-align:middle}
+.icon-action svg{width:23px;height:23px;display:block;flex:none;pointer-events:none}
+.icon-action:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.hero-actions .icon-action{width:62px;height:62px}
+.hero-actions .icon-action svg{width:27px;height:27px}
+.hero-actions .text-link.icon-action,.footer .text-link.icon-action{border:1px solid currentColor}
+.hero-actions .text-link.icon-action:hover{background:var(--ink);color:var(--paper)}
+.feature-copy .icon-action{width:56px;height:56px}
+.explorer-repo.icon-action{border:1px solid #a2ab94}
+.explorer-repo.icon-action:hover{background:#ffffff12;color:var(--acid)}
+.showcase-work .filterbar button.icon-action{padding:0;min-width:44px;min-height:44px;width:46px;height:46px}
+.filterbar .icon-action svg{width:20px;height:20px}
+.contact-socials a.icon-action{padding:0}
+.contact-action-row .icon-action{width:52px;height:52px}
+.contact-email-row .icon-action{width:44px;height:44px}
+.dialog-header .icon-action{width:44px;height:44px}
+.mobile-menu.icon-action{display:none}
+@media(max-width:560px){.mobile-menu.icon-action{display:inline-flex}.hero-actions .icon-action{width:54px;height:54px}.hero-actions{gap:12px}}
+
+@media(max-width:700px){.mobile-menu.icon-action{display:inline-flex}}
+
+/* Personal workstation: landscape framing, with the desk and both screens visible. */
+.experience-grid{grid-template-columns:1.05fr .95fr;gap:clamp(24px,6vw,80px);align-items:center}
+.experience-photo{width:min(100%,520px);transform:rotate(1deg)}
+.experience-photo img{height:auto;aspect-ratio:16/10;object-fit:cover;object-position:center bottom;filter:none}
+@media(max-width:800px){.experience-grid{gap:28px}}
+@media(max-width:600px){.experience-grid{grid-template-columns:1fr;gap:25px}.experience-photo{width:min(100%,460px);justify-self:center;transform:none}}
+
+/* Original GreenGrid dashboard screenshots */
+.visual-green{background:#202d35;display:grid;place-items:center;padding:9px}
+.visual-green:before{display:none}
+.green-real-cover{display:grid;place-items:center;width:100%;height:100%;overflow:hidden}
+.green-real-cover img{display:block;width:100%;height:100%;object-fit:contain;filter:none}
+.green-gallery{padding:16px;background:#e4e8d9;border:1px solid #bfc7af}
+.green-gallery-tabs{margin-bottom:13px}
+.green-screen-image{display:block;overflow:hidden;background:#202d35;border-radius:3px}
+.green-screen-image img{display:block;width:100%;height:auto;object-fit:contain}
+.green-gallery-footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.green-gallery-footer p{margin:12px 0;font-size:.9rem;color:#535b49}
+.green-gallery-footer .green-fullscreen{border:1px solid #8f9b7f;color:var(--ink);width:44px;height:44px;background:var(--paper)}
+.green-fullscreen:hover{background:var(--acid)}
+@media(max-width:600px){.green-gallery{padding:10px}.green-gallery-footer p{font-size:.83rem}}
